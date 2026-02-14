@@ -22,7 +22,7 @@ class Calculator:
             ("1", 3, 0), ("2", 3, 1), ("3", 3, 2), ("-", 3, 3),
             ("0", 4, 0), (".", 4, 1), ("=", 4, 2), ("+", 4, 3),
             ("C", 5, 0), ("MS", 5, 1), ("MR", 5, 2), ("MC", 5, 3),
-            ("M+", 6, 0), ("M-", 6, 1), ("√", 6, 2)
+            ("M+", 6, 0), ("M-", 6, 1), ("π", 6, 2), ("√", 6, 3)
         ]
 
         for text, row, col in buttons:
@@ -58,6 +58,10 @@ class Calculator:
                 except Exception as e:
                     messagebox.showerror("エラー", f"平方根の計算エラー: {e}")
                     self.clear()
+        elif text == "π":
+            self.expression += str(math.pi)
+            self.display.delete(0, tk.END)
+            self.display.insert(0, self.expression)
         elif text in "+-*/":
             self.expression += text
             self.display.delete(0, tk.END)
