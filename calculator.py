@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
+import math
 
 class Calculator:
     def __init__(self, root):
@@ -21,7 +22,7 @@ class Calculator:
             ("1", 3, 0), ("2", 3, 1), ("3", 3, 2), ("-", 3, 3),
             ("0", 4, 0), (".", 4, 1), ("=", 4, 2), ("+", 4, 3),
             ("C", 5, 0), ("MS", 5, 1), ("MR", 5, 2), ("MC", 5, 3),
-            ("M+", 6, 0), ("M-", 6, 1)
+            ("M+", 6, 0), ("M-", 6, 1), ("√", 6, 2)
         ]
 
         for text, row, col in buttons:
@@ -42,6 +43,21 @@ class Calculator:
             self.expression += text
             self.display.delete(0, tk.END)
             self.display.insert(0, self.expression)
+        elif text == "√":
+            if self.expression:
+                try:
+                    val = float(eval(self.expression))
+                    if val < 0:
+                        messagebox.showerror("エラー", "負の数の平方根は計算できません")
+                        self.clear()
+                    else:
+                        result = math.sqrt(val)
+                        self.display.delete(0, tk.END)
+                        self.display.insert(0, str(result))
+                        self.expression = str(result)
+                except Exception as e:
+                    messagebox.showerror("エラー", f"平方根の計算エラー: {e}")
+                    self.clear()
         elif text in "+-*/":
             self.expression += text
             self.display.delete(0, tk.END)
