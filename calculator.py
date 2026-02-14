@@ -98,6 +98,12 @@ class Calculator:
             self.on_button_click("C")
         elif event.keysym == "Escape":
             self.clear()
+        elif event.keysym == "BackSpace":
+            # 入力中の式の末尾文字を削除して表示を更新
+            if self.expression:
+                self.expression = self.expression[:-1]
+                self.display.delete(0, tk.END)
+                self.display.insert(0, self.expression)
 
     def clear(self):
         self.expression = ""
