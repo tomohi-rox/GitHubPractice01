@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import messagebox
+import math
 
 class Calculator:
     def __init__(self, root):
@@ -21,7 +22,7 @@ class Calculator:
             ("1", 3, 0), ("2", 3, 1), ("3", 3, 2), ("-", 3, 3),
             ("0", 4, 0), (".", 4, 1), ("=", 4, 2), ("+", 4, 3),
             ("C", 5, 0), ("MS", 5, 1), ("MR", 5, 2), ("MC", 5, 3),
-            ("M+", 6, 0), ("M-", 6, 1)
+            ("M+", 6, 0), ("M-", 6, 1), ("π", 6, 2)
         ]
 
         for text, row, col in buttons:
@@ -40,6 +41,10 @@ class Calculator:
     def on_button_click(self, text):
         if text.isdigit() or text == ".":
             self.expression += text
+            self.display.delete(0, tk.END)
+            self.display.insert(0, self.expression)
+        elif text == "π":
+            self.expression += str(math.pi)
             self.display.delete(0, tk.END)
             self.display.insert(0, self.expression)
         elif text in "+-*/":
